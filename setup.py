@@ -13,7 +13,7 @@ setup(
     author="wowsystem, nobu",
     author_email="contact@wowsystem.co.kr",
     url="https://github.com/WOWSYSTEM/",
-    install_requires=["WOW_H264"],
+    install_requires=["WOW_H264", "opencv-python"],
     packages=find_packages(include=["wowtello*"]),
     keywords=["wowsystem", "Drone", "Tello", "Tello Edu", "Tello TT", "DJI"],
     python_requires=">=3.8,<3.16",
