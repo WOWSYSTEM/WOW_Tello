@@ -1,17 +1,34 @@
-Metadata-Version: 2.2
+Metadata-Version: 2.4
 Name: wow_tello
-Version: 1.4.0
+Version: 2.0.1
 Summary: WOW Tello library
 Home-page: https://github.com/WOWSYSTEM/
 Author: wowsystem, nobu
 Author-email: contact@wowsystem.co.kr
 Keywords: wowsystem,Drone,Tello,Tello Edu,Tello TT,DJI
-Requires-Python: >=3.6
+Classifier: Operating System :: Microsoft :: Windows
+Classifier: Programming Language :: Python :: 3
+Classifier: Programming Language :: Python :: 3.8
+Classifier: Programming Language :: Python :: 3.9
+Classifier: Programming Language :: Python :: 3.10
+Classifier: Programming Language :: Python :: 3.11
+Classifier: Programming Language :: Python :: 3.12
+Classifier: Programming Language :: Python :: 3.13
+Classifier: Programming Language :: Python :: 3.14
+Classifier: Programming Language :: Python :: 3.15
+Requires-Python: >=3.8,<3.16
 Description-Content-Type: text/markdown
+Requires-Dist: WOW_H264
 Dynamic: author
 Dynamic: author-email
+Dynamic: classifier
+Dynamic: description
+Dynamic: description-content-type
 Dynamic: home-page
+Dynamic: keywords
+Dynamic: requires-dist
 Dynamic: requires-python
+Dynamic: summary
 
 # WOW_Tello
 
@@ -22,7 +39,7 @@ Tello Edu, Tello TT와 연동하여 드론을 제어할 수 있는 라이브러�
 
 드론의 기본 제어 및 미션패드 연동, 비행정보 수신, RC제어, 영상 수신 등 다양한 기능 탑재
 
-화면을 받아서 처리하는 부분은 h264decoder가 필요하며, 해당 패키지는 직접 설치하여야 한다.
+영상 디코딩은 PyPI 배포물 `WOW_H264`가 제공하는 `h264decoder` 모듈을 사용한다. `WOW_H264`는 `wow_tello`의 설치 의존성이며, PyPI에 호환 wheel이 먼저 배포되어 있으면 pip가 Python 버전에 맞는 wheel을 자동으로 선택한다.
 
 # 목차
 - [개요](#프로젝트-개요)
@@ -49,30 +66,33 @@ Tello Edu, Tello TT와 연동하여 드론을 제어할 수 있는 라이브러�
 	- [3. 외부 모듈 연결](#외부-모듈-연결)
 
 ## Require
-- Windows only
-- Must install h264decoder(https://github.com/DaWelter/h264decoder)
+- Windows x64
+- Python 3.8~3.15
+- PyPI에 배포된 호환 `WOW_H264` wheel
 
 
 ## Getting Started
-- Python3.6 버전 이상 파이썬 설치
+- Python 3.8~3.15 설치
 - Visual Code 등으로 수정 가능
 - 최종 및 안정화 버전은 PyPI에 업로드 할 수 있으며, 관련 방법은 사내에서 공유되는 자료를 확인
-- h264decoder 설치 필요 - https://github.com/DaWelter/h264decoder
+- PyPI 배포 및 Python별 wheel 관리 방법은 [PyPI 배포 안내](docs/PYPI_RELEASE.md) 참고
 
 ### Installing
 
-WIP Library를 사용하기 위해선 아래의 명령어로 설치 가능하다.
+라이브러리는 아래 명령어로 설치한다. `WOW_H264`가 PyPI에 먼저 배포된 상태라면 해당 의존성도 함께 설치되며, Python 코드에서는 계속 `import h264decoder`를 사용한다.
 ```
-pip install wowtello
+pip install wow_tello
 ```
 
 
 ## Versioning
 * 업데이트 시 반드시 버전 관련 설정 수정할 것
 * 버전 수정안할 시 업데이트 사항이 정상적으로 적용안될 수 있다.
+* 변경 이력은 [CHANGELOG.md](CHANGELOG.md)에 기록한다.
 
 ## PyPI
-(https://pypi.org/project/)
+- [wow_tello](https://pypi.org/project/wow-tello/)
+- [WOW_H264](https://pypi.org/project/wow-h264/)
 
 ## Built With
 * [이승명(nobu)](nobu1015@naver.com, nobu1015@wowsystem.co.kr)
@@ -80,15 +100,18 @@ pip install wowtello
 
 ## Contributiong / 기여
 
-Please read [CONTRIBUTING.md](https://gist.github.com/PurpleBooth/b24679402957c63ec426) for details on our code of conduct, and the process for submitting pull requests to us. / [CONTRIBUTING.md](https://gist.github.com/PurpleBooth/b24679402957c63ec426) 를 읽고 이에 맞추어 pull request 를 해주세요.
 
 ## License / 라이선스
 협의 필요
 
 ## Acknowledgments
-* Thanks to DaWelter (https://github.com/DaWelter)
+* Thanks to DaWelter _ H264Decoder (https://github.com/DaWelter)
 
 ## Examples
+### Runnable scripts
+- [기본 비행 테스트](examples/basic_flight_test.py): 이륙, 상승, 하강, 전진, 후진 후 착륙합니다.
+- [비디오 출력](examples/video_output.py): Tello 카메라 영상을 OpenCV 창에 표시합니다. `q` 또는 `Esc`를 눌러 종료합니다.
+
 ### Single connect
 #### 1. Initialization
 단일 접속 시 Tello 클래스를 사용한다.
@@ -192,4 +215,4 @@ time.sleep(1)
 tower.waitAllCommandProcessed()
 ```
 ### 외부 모듈 연결
-[외부 모듈 예제](examples/ext_module_test.py) 를 확인하세요
+[외부 모듈 예제](examples/ext_module_test.py) 를 확인할 수 있다.

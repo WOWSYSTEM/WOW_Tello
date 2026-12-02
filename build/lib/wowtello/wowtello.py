@@ -6,7 +6,7 @@ import numpy as np
 import h264decoder
 import cv2
 
-__WOW_TELLO_DRONE_VERSION__ = "1.4.0"
+__WOW_TELLO_DRONE_VERSION__ = "2.0.1"
 
 TELLO_CMD_PORT = 8889
 TELLO_DATA_PORT = 8890

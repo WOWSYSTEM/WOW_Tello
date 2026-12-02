@@ -1,13 +1,7 @@
 [build-system]
 requires = [
-  "pip",
+  "setuptools>=40.8,<61; python_version < '3.7'",
+  "setuptools>=61; python_version >= '3.7'",
+  "wheel",
 ]
-
-[project]
-name = "wow_tello"
-version = "1.4.0"
-readme = "README.md"
-keywords=['wowsystem', 'Drone', 'Tello', 'Tello Edu', 'Tello TT', 'DJI']
-description = "WOW Tello library"
-requires-python = ">=3.6"
-dependencies = []
+build-backend = "setuptools.build_meta"
